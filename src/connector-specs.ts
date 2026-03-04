@@ -23,6 +23,22 @@ export const CONNECTOR_SPECS = {
       radius: 3.4,
     },
   },
+  slideSwitch: {
+    description: 'Generic rectangular slide switch',
+    geometry: {
+      type: 'square' as const,
+      width: 6,
+      height: 3,
+      depth: 10,
+    },
+  },
+  resetSwitch: {
+    description: 'Small reset switch access hole',
+    geometry: {
+      type: 'circle' as const,
+      radius: 1.5,
+    },
+  },
 } as const satisfies Record<string, ConnectorSpec>;
 
 export type ConnectorType = keyof typeof CONNECTOR_SPECS;

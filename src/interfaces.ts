@@ -17,6 +17,7 @@ export interface RowLayoutItem {
 export interface MatrixConfig {
   rowLayout: RowLayoutItem[];
   spacing: number;
+  colStagger?: number[]; // Per-column Y offset in mm (index = column position)
 }
 
 export interface LayoutConfig {
@@ -176,6 +177,8 @@ export interface ParameterProfile {
   layout?: {
     matrix?: {
       rowLayout?: RowLayoutItem[];
+      spacing?: number;
+      colStagger?: number[];
     };
     edgeMargin?: number | EdgeMargin;
     baseDegrees?: number;

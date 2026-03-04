@@ -40,10 +40,11 @@ const createMatrixKey = (
   keyIndex: number,
   row: { start: number; length: number; offset?: number },
   matrixSpacing: number,
+  colStagger?: number[],
 ): KeyPlacement => ({
   pos: {
     x: (row.start + keyIndex) * matrixSpacing + (row.offset ?? 0),
-    y: rowIndex * matrixSpacing,
+    y: rowIndex * matrixSpacing + (colStagger?.[row.start + keyIndex] ?? 0),
   },
   rot: 0,
 });
@@ -78,6 +79,7 @@ function buildLayout(config: KeyboardConfig): KeyPlacement[] {
   }
 
   const matrixSpacing = config.layout.matrix.spacing;
+  const colStagger = config.layout.matrix.colStagger;
 
   const matrixKeysWithAnchor = pipe(
     rowLayout,
@@ -86,7 +88,7 @@ function buildLayout(config: KeyboardConfig): KeyPlacement[] {
     A.chain(({ row, rowIndex }) =>
       pipe(
         A.makeBy(row.length, (keyIndex) => ({
-          key: createMatrixKey(rowIndex, keyIndex, row, matrixSpacing),
+          key: createMatrixKey(rowIndex, keyIndex, row, matrixSpacing, colStagger),
           isAnchor: row.thumbAnchor === row.start + keyIndex,
           anchorOffset: {
             x: (row.start + keyIndex) * matrixSpacing + (row.offset ?? 0),
