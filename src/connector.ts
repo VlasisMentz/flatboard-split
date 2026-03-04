@@ -24,7 +24,7 @@ export function calculateConnectorPosition(
   const centerDistance = geometry.centerDistance ?? 0;
   const circleRadius = (geometry.circleRadius ?? geometry.radius ?? geometry.width ?? 0) + connectorConfig.clearance;
 
-  const z = (wallsHeight + topThickness - bottomThickness) / 2;
+  const z = (wallsHeight + topThickness - bottomThickness) / 2 + (connectorConfig.zOffset ?? 0);
 
   const positionCalculators = {
     top: () => ({

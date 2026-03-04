@@ -78,7 +78,6 @@ export function build(generateStlFiles = false, profileName: string, isDevMode =
   const outputFiles = [
     createOutputFile('top', buildTopPlate(profileName)),
     createOutputFile('bottom', buildBottomCase(profileName)),
-    createOutputFile('complete', buildCompleteEnclosure(profileName)),
   ];
 
   const fileWritePromises = outputFiles.map(async (file) => {

@@ -36,7 +36,7 @@ function createFinalConfig(profileName: string): KeyboardConfig {
             },
             (switchSpec) =>
               pipe(
-                deepMerge(profile, switchSpec as unknown as Partial<ParameterProfile>),
+                deepMerge(switchSpec as unknown as ParameterProfile, profile),
                 E.getOrElse(() => {
                   console.error('Deep merge failed, using profile without switch spec');
                   return profile;

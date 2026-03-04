@@ -113,6 +113,7 @@ export interface ConnectorConfig {
   face: 'top' | 'bottom' | 'left' | 'right';
   position: number;
   clearance: number;
+  zOffset?: number; // Vertical offset from center (negative = toward bottom)
 }
 
 export interface OutputConfig {
@@ -176,6 +177,7 @@ export interface ParameterProfile {
   layout?: {
     matrix?: {
       rowLayout?: RowLayoutItem[];
+      spacing?: number;
     };
     edgeMargin?: number | EdgeMargin;
     baseDegrees?: number;
